@@ -30,6 +30,9 @@ const ANNIVERSARY = { year: 2025, month: 3, day: 1 };
 
 // Animación de entrada al iniciar sesión (true = activada, false = entra directo)
 const LOGIN_INTRO = true;
+// Si el celular tiene activado "reducir movimiento" / "quitar animaciones" (o el ahorro de batería lo hace solo), el navegador lo avisa
+// y la animación se saltea. Con true se muestra igual; con false se respeta ese ajuste del celular.
+const LOGIN_INTRO_FORCE = true;
 // Sonido de la animación: latidos y estallido (true = con sonido, false = en silencio).
 // Dentro de la animación hay un botón para silenciarlo, y se acuerda de tu elección.
 const LOGIN_SOUND = true;
