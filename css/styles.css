@@ -86,7 +86,7 @@ input:focus-visible,textarea:focus-visible,button:focus-visible{outline:3px soli
 .out{display:block;margin:12px auto 0;background:none;border:0;color:var(--muted);font:inherit;text-decoration:underline;cursor:pointer;padding:8px}
 
 [hidden]{display:none!important}
-@media (prefers-reduced-motion: reduce){.rings circle{transition:none}.opt{transition:none}}
+@media (prefers-reduced-motion: reduce){html:not(.motion) .rings circle{transition:none}html:not(.motion) .opt{transition:none}}
 
 /* ---------- Ajustes ---------- */
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
@@ -173,7 +173,7 @@ input.colorpick::-moz-color-swatch{border:0;border-radius:50%}
   -webkit-mask-composite:xor;mask-composite:exclude;
   animation:giro 5s linear infinite;animation-delay:var(--d,0s);
 }
-@media (prefers-reduced-motion: reduce){.day.has::before{animation:none}}
+@media (prefers-reduced-motion: reduce){html:not(.motion) .day.has::before{animation:none}}
 
 /* ---------- Aniversarios ---------- */
 .apanel{background:rgba(255,255,255,.05);border:1px solid var(--line);border-radius:20px;padding:18px 14px 20px;margin-bottom:14px;text-align:center}
@@ -199,7 +199,7 @@ input.colorpick::-moz-color-swatch{border:0;border-radius:50%}
 .clock .sl{font-size:1.9rem}
 .atitle{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.7rem;line-height:1.15;margin:16px 0 0}
 .party{color:var(--rose);font-weight:600;margin:12px 0 0}
-@media (prefers-reduced-motion: reduce){.prg{transition:none}}
+@media (prefers-reduced-motion: reduce){html:not(.motion) .prg{transition:none}}
 
 /* ---------- Transiciones ---------- */
 @keyframes entraF{from{opacity:0;transform:translateX(28px)}}
@@ -223,7 +223,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 
 /* Entradas: solo si la persona no pidió reducir animaciones.
    Usan "backwards" para no pisar los efectos al apretar (:active) cuando terminan. */
-@media (prefers-reduced-motion: no-preference){
+@media all{
   main{animation:sube .8s cubic-bezier(.2,.7,.2,1) backwards}
   #stars{animation:fundir 2.2s ease backwards}
   main > section:not([hidden]){animation:entraF .45s cubic-bezier(.2,.7,.2,1) backwards}
@@ -289,7 +289,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 .gcard:active .cv{transform:scale(.97)}
 .cat:hover{transform:translateY(-1px)}
 .starbtn:hover{transform:scale(1.15)}
-@media (prefers-reduced-motion: no-preference){
+@media all{
   .gcard{animation:sube .5s cubic-bezier(.2,.7,.2,1) backwards}
   .gcard:nth-child(2){animation-delay:.06s}.gcard:nth-child(3){animation-delay:.12s}
   .gcard:nth-child(4){animation-delay:.18s}.gcard:nth-child(5){animation-delay:.24s}.gcard:nth-child(6){animation-delay:.3s}
@@ -321,7 +321,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 #intro .ihi small,#intro .ihi span{display:block}
 #intro .ihi small{font-size:.5em;font-style:italic;color:#fff;margin-bottom:.15em;text-shadow:0 1px 3px rgba(30,10,60,.95),0 0 16px rgba(30,10,60,.7)}
 #intro .iskip{position:absolute;left:0;right:0;bottom:calc(30px + env(safe-area-inset-bottom,0px));text-align:center;color:var(--muted);font-size:.85rem;opacity:0;pointer-events:none}
-@media (prefers-reduced-motion: no-preference){
+@media all{
   main.reveal > section:not([hidden]){animation-name:fundir;animation-duration:.8s}
 }
 
@@ -335,3 +335,9 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 #intro .isnd.off::after{content:"";position:absolute;width:2px;height:58%;background:currentColor;border-radius:1px;transform:rotate(45deg)}
 
 #dErr:empty{display:none}
+
+/* Movimiento reducido: si el celular lo pide y FORCE_MOTION es false (config.js), se apagan todas las animaciones.
+   Con FORCE_MOTION = true la página lleva la clase "motion" y se animan igual. */
+@media (prefers-reduced-motion: reduce){
+  html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after{animation:none!important}
+}

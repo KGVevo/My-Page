@@ -3,7 +3,7 @@
   const cv = document.getElementById("stars");
   if(!cv) return;
   const ctx = cv.getContext("2d");
-  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches && !(typeof FORCE_MOTION !== "undefined" && FORCE_MOTION);
   let w, h, dpr, stars = [], shoot = null, nextShoot = 4000;
 
   function resize(){

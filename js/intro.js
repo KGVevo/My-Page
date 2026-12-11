@@ -37,7 +37,7 @@
   };
 
   window.playLoginIntro = function(user, onReveal){
-    const forced = typeof LOGIN_INTRO_FORCE !== "undefined" && LOGIN_INTRO_FORCE;                // config.js: mostrarla aunque el celular pida menos movimiento
+    const forced = typeof FORCE_MOTION !== "undefined" && FORCE_MOTION;                        // config.js: mostrarla aunque el celular pida menos movimiento
     if(!forced && window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return false;
     const card = document.getElementById("card"), ringsEl = document.getElementById("rings");
     let ov, cv, ctx, hiEl, smallEl, nameEl, hintEl;
