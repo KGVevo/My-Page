@@ -1,35 +1,289 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login</title>
-    <link rel="manifest" href="manifest.json">
-    <meta name="theme-color" content="#a78bfa">
-    <link rel="stylesheet" href="styles.css">
+<meta charset="utf-8">
+<title>Nuestro lugar</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-11b">
 </head>
 <body>
-    <div id="authContainer" class="auth-container">
-        <h2 class="message">Nuestro rincón</h2>
-        
-        <input type="email" id="emailInput" class="password-input" placeholder="Email">
-        
-        <input type="password" id="passwordInput" class="password-input" placeholder="Contraseña">
+<canvas id="stars" aria-hidden="true"></canvas>
+<main id="card">
+  <svg class="rings" id="rings" viewBox="0 0 150 76" role="img" aria-label="Dos anillos">
+    <defs>
+      <linearGradient id="ga" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#C9B8FF"/><stop offset="1" stop-color="#8F74F0"/></linearGradient>
+      <linearGradient id="gb" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#FFB3D1"/><stop offset="1" stop-color="#FF7FAE"/></linearGradient>
+    </defs>
+    <circle class="a" cx="42" cy="38" r="30"/><circle class="b" cx="108" cy="38" r="30"/>
+  </svg>
 
-        <p id="authMessage"></p>
-        
-        <button id="confirmBtn" class="confirm-button">Entrar</button>
-        <button id="signupBtn" class="nav-btn" style="margin-top: 10px;">Crear cuenta</button>
-        
-        <button id="resetBtn" class="reset-link">¿Olvidaste tu contraseña?</button>
+  <!-- Inicio de sesión -->
+  <section id="login">
+    <h1>Nuestro lugar</h1>
+    <p class="sub">Entrá con tu correo y vení a nuestro cielo.</p>
+    <form id="f" autocomplete="off" novalidate>
+      <label for="u">Correo</label>
+      <input id="u" type="email" inputmode="email" autocapitalize="none" autocomplete="username" required>
+      <label for="p">Contraseña</label>
+      <div class="pw">
+        <input id="p" type="password" autocomplete="current-password" required>
+        <button type="button" id="t" aria-label="Mostrar contraseña">Ver</button>
+      </div>
+      <p class="err" id="e" role="alert"></p>
+      <button class="go" type="submit">Entrar</button>
+    </form>
+  </section>
+
+  <!-- Menú de usuario -->
+  <section id="home" hidden>
+    <header class="who">
+      <div class="avatar" id="av" aria-hidden="true"></div>
+      <h2 id="hi"></h2>
+    </header>
+    <p class="desc" id="desc"></p>
+    <nav class="menu" id="menu" aria-label="Menú"></nav>
+    <p class="note" id="note" role="status"></p>
+    <button class="out" id="out" type="button">Salir</button>
+  </section>
+
+  <!-- Ajustes de usuario -->
+  <section id="settings" hidden>
+    <div class="bar">
+      <button class="back" id="sBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Ajustes</h2>
     </div>
 
+    <div class="avatar xl" id="sAv" aria-hidden="true"></div>
+    <div class="photo-actions">
+      <button class="chip" id="sPhotoBtn" type="button">Cambiar foto</button>
+      <button class="chip soft" id="sDel" type="button" hidden>Quitar foto</button>
+    </div>
+    <input id="sPhotoIn" type="file" accept="image/*" hidden>
 
-    <script type="module" src="scripts.js"></script>
-    <script>
-      if ('serviceWorker' in navigator) {
-        navigator.serviceWorker.register('sw.js', { scope: './' });
-      }
-    </script>
+    <label for="sName">Nombre</label>
+    <input id="sName" maxlength="24" autocomplete="off">
+
+    <label for="sDesc">Descripción</label>
+    <textarea id="sDesc" maxlength="140" placeholder="Contá algo lindo sobre vos"></textarea>
+    <p class="count" id="sCount">0/140</p>
+
+    <p class="lbl" id="colLbl">Color de tu nombre</p>
+    <div class="swatches" role="group" aria-labelledby="colLbl">
+      <span class="dc" id="sSw"></span>
+      <input type="color" id="sColor" class="colorpick" aria-label="Elegir otro color">
+    </div>
+    <p class="hint">Se usa en tu nombre y en los días del calendario donde escribas.</p>
+
+    <p class="lbl" id="symLbl">Símbolo del avatar</p>
+    <div class="syms" id="sSyms" role="group" aria-labelledby="symLbl"></div>
+    <p class="hint">Se muestra cuando no hay foto.</p>
+
+    <p class="err" id="sErr" role="alert"></p>
+    <button class="go" id="sSave" type="button">Guardar cambios</button>
+    <p class="msg" id="sMsg" role="status"></p>
+
+    <div id="sBackup" hidden>
+      <p class="lbl">Copia de seguridad</p>
+      <p class="hint">Baja un zip con los perfiles, el diario, las críticas y todas las imágenes de los dos.</p>
+      <button class="chip" id="sBackupBtn" type="button">Descargar copia</button>
+      <p class="msg" id="sBackupMsg" role="status"></p>
+    </div>
+  </section>
+
+  <!-- Perfil de mi amor -->
+  <section id="partner" hidden>
+    <div class="bar">
+      <button class="back" id="pBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Mi amor</h2>
+    </div>
+    <div class="avatar xl" id="pAv" aria-hidden="true"></div>
+    <h3 class="pname" id="pName"></h3>
+    <p class="puser" id="pUser"></p>
+    <p class="pdesc" id="pDesc"></p>
+    <p class="pnote" id="pNote"></p>
+  </section>
+
+  <!-- Diario de nuestros días: calendario + entradas del día -->
+  <section id="diary" hidden>
+    <div class="bar">
+      <button class="back" id="dBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Nuestro diario</h2>
+    </div>
+    <div class="cal-nav">
+      <button class="navbtn" id="dPrev" type="button" aria-label="Mes anterior">‹</button>
+      <h3 class="month" id="dMonth" aria-live="polite"></h3>
+      <button class="navbtn" id="dNext" type="button" aria-label="Mes siguiente">›</button>
+      <button class="chip" id="dToday" type="button">Hoy</button>
+    </div>
+    <div class="cal" id="dCal"></div>
+    <p class="err" id="dErr" role="alert"></p>
+    <p class="legend" id="dLegend"></p>
+    <p class="hint calhint">Tocá un día para leer o escribir. Si escriben los dos, el día se parte en dos colores.</p>
+  </section>
+
+  <!-- Entradas de un día (pantalla aparte) -->
+  <section id="dayview" hidden>
+    <div class="bar">
+      <button class="back" id="vBack" type="button" aria-label="Volver al calendario">‹ Calendario</button>
+    </div>
+    <h3 class="dayttl" id="dDay"></h3>
+    <div class="entries" id="dList"></div>
+    <button class="go" id="dAdd" type="button">Escribir entrada</button>
+  </section>
+
+  <!-- Escribir o editar una entrada -->
+  <section id="editor" hidden>
+    <div class="bar">
+      <button class="back" id="eBack" type="button">‹ Cancelar</button>
+      <h2 id="eTitle"></h2>
+    </div>
+    <p class="edate" id="eDate"></p>
+    <textarea class="long" id="eText" placeholder="Contá cómo fue el día, sin apuro…"></textarea>
+    <p class="count" id="eCount"></p>
+    <p class="err" id="eErr" role="alert"></p>
+    <p class="note" id="eNote"></p>
+    <button class="go" id="eSave" type="button">Guardar entrada</button>
+  </section>
+
+  <!-- Aniversarios: tiempo juntos + cuenta regresiva al próximo mesiversario -->
+  <section id="anni" hidden>
+    <div class="bar">
+      <button class="back" id="aBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Aniversarios</h2>
+    </div>
+
+    <div class="apanel">
+      <p class="albl">Llevamos juntos</p>
+      <div class="since" role="group" aria-label="Tiempo juntos: días, meses y años">
+        <div class="u"><span class="n" id="aD">00</span><span class="l" id="aDl">días</span></div>
+        <span class="sl" aria-hidden="true">/</span>
+        <div class="u"><span class="n" id="aM">00</span><span class="l" id="aMl">meses</span></div>
+        <span class="sl" aria-hidden="true">/</span>
+        <div class="u"><span class="n" id="aY">0</span><span class="l" id="aYl">años</span></div>
+      </div>
+      <p class="asub" id="aSub"></p>
+    </div>
+
+    <div class="apanel">
+      <p class="albl">Próximo mesiversario</p>
+      <div class="ringwrap">
+        <svg class="cring" viewBox="0 0 220 220" aria-hidden="true">
+          <defs>
+            <linearGradient id="gr" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#B8A4FF"/><stop offset="1" stop-color="#FF9EC4"/></linearGradient>
+          </defs>
+          <circle class="trk" cx="110" cy="110" r="96"/>
+          <circle class="prg" id="aPrg" cx="110" cy="110" r="96" transform="rotate(-90 110 110)"/>
+        </svg>
+        <div class="cen"><span class="cdays" id="aLeft">0</span><span class="l" id="aLeftL">días</span></div>
+      </div>
+      <div class="clock" role="timer" aria-label="Tiempo que falta">
+        <div class="u"><span class="n" id="aH">00</span><span class="l">horas</span></div>
+        <span class="sl" aria-hidden="true">:</span>
+        <div class="u"><span class="n" id="aMi">00</span><span class="l">min</span></div>
+        <span class="sl" aria-hidden="true">:</span>
+        <div class="u"><span class="n" id="aS">00</span><span class="l">seg</span></div>
+      </div>
+      <p class="atitle" id="aTitle"></p>
+      <p class="asub" id="aDate"></p>
+      <p class="party" id="aParty" hidden></p>
+    </div>
+  </section>
+
+  <!-- Mis gustos: elegir apartado -->
+  <section id="gustos" hidden>
+    <div class="bar">
+      <button class="back" id="gBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Mis gustos</h2>
+    </div>
+    <p class="gsub">Películas, series y libros, con estrellas y una crítica.</p>
+    <nav class="menu" id="gMenu" aria-label="Apartados"></nav>
+    <p class="err" id="gErr" role="alert"></p>
+  </section>
+
+  <!-- Lista de críticas de un apartado -->
+  <section id="glist" hidden>
+    <div class="bar">
+      <button class="back" id="lBack" type="button" aria-label="Volver a Mis gustos">‹ Volver</button>
+      <h2 id="lTitle"></h2>
+    </div>
+    <div class="filters" id="lFilters" role="group" aria-label="Filtrar por categoría"></div>
+    <div class="grid" id="lGrid"></div>
+    <p class="empty" id="lEmpty" hidden></p>
+    <button class="go" id="lAdd" type="button">Agregar crítica</button>
+  </section>
+
+  <!-- Una crítica completa -->
+  <section id="gdetail" hidden>
+    <div class="bar">
+      <button class="back" id="dtBack" type="button" aria-label="Volver a la lista">‹ Volver</button>
+    </div>
+    <div class="dcover" id="dtCover"></div>
+    <p class="dcat" id="dtCat"></p>
+    <h3 class="dtitle" id="dtTitle"></h3>
+    <div class="dstars" id="dtStars"></div>
+    <p class="dby" id="dtBy"></p>
+    <p class="dreview" id="dtReview"></p>
+    <div class="dact" id="dtAct"></div>
+    <p class="err" id="dtErr" role="alert"></p>
+  </section>
+
+  <!-- Agregar una crítica -->
+  <section id="gform" hidden>
+    <div class="bar">
+      <button class="back" id="fBack" type="button">‹ Cancelar</button>
+      <h2 id="fHead">Nueva crítica</h2>
+    </div>
+
+    <p class="lbl first">1. ¿Qué es?</p>
+    <div class="cats" id="fCats" role="group" aria-label="Categoría"></div>
+
+    <p class="lbl">2. Portada</p>
+    <div class="coverpick">
+      <div class="cprev" id="fPrev">Sin portada</div>
+      <div>
+        <button class="chip" id="fCoverBtn" type="button">Elegir portada</button>
+        <p class="hint">Se recorta en formato vertical.</p>
+      </div>
+    </div>
+    <input id="fCoverIn" type="file" accept="image/*" hidden>
+
+    <label for="fTitle">3. Nombre</label>
+    <input id="fTitle" maxlength="120" autocomplete="off" placeholder="Título o nombre">
+
+    <p class="lbl">4. Tus estrellas</p>
+    <div class="starrow">
+      <div class="starpick" id="fStars" role="group" aria-label="Estrellas de 1 a 5"></div>
+      <span class="starval" id="fVal"></span>
+    </div>
+    <p class="hint">Tocá la mitad izquierda de una estrella para darle media estrella.</p>
+
+    <label for="fText">5. Tu crítica</label>
+    <textarea class="long" id="fText" placeholder="Escribí todo lo que quieras, sin apuro…"></textarea>
+    <p class="count" id="fCount"></p>
+
+    <p class="err" id="fErr" role="alert"></p>
+    <p class="note" id="fNote"></p>
+    <button class="go" id="fSave" type="button">Guardar crítica</button>
+  </section>
+</main>
+
+<!-- Versión de los archivos: cambiá el "?v=..." de todas las líneas cada vez que subas cambios, así el navegador baja lo nuevo sin forzar la recarga. -->
+<!-- Orden importante: configuración, perfil, ajustes, y al final la lógica principal -->
+<script src="js/config.js?v=2026-12-11b"></script>
+<script src="js/supabase.js"></script>
+<script src="js/cloud.js?v=2026-12-11b"></script>
+<script src="js/transitions.js?v=2026-12-11b"></script>
+<script src="js/profile.js?v=2026-12-11b"></script>
+<script src="js/intro.js?v=2026-12-11b"></script>
+<script src="js/settings.js?v=2026-12-11b"></script>
+<script src="js/partner.js?v=2026-12-11b"></script>
+<script src="js/diary.js?v=2026-12-11b"></script>
+<script src="js/anniversary.js?v=2026-12-11b"></script>
+<script src="js/tastes.js?v=2026-12-11b"></script>
+<script src="js/backup.js?v=2026-12-11b"></script>
+<script src="js/stars.js?v=2026-12-11b"></script>
+<script src="js/app.js?v=2026-12-11b"></script>
 </body>
 </html>
