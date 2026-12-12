@@ -255,7 +255,8 @@
       if(fade <= 0) return;
       const ek = burst ? (1 - Math.exp(-2 * u)) / 2 : 0, grow = burst ? 1 + .5 * Math.min(1, u * 2) : 1;
       let last = "";
-      for(let i = 0; i < parts.length; i += stride){
+      for(let i = 0; i < parts.length; i++){
+        if(stride === 2 && (i & 2)) continue;                    // con poca potencia se dibuja la mitad, pero de las dos mitades del corazón (0,1,4,5,8,9…)
         const p = parts[i], ap = smooth(p.t0 - .02, p.t0 + .1, t);
         if(ap <= 0) continue;
         const e = inOut(clamp((t - p.t0) / p.dur));
@@ -365,7 +366,7 @@
         try{ if(navigator.vibrate && !muted) navigator.vibrate(25); }catch(e){}
         playBoom();
       }
-      if(lastNow && t > 1.3 && ++frames > 12 && (slow += (now - lastNow > 30 ? 1 : 0)) > 8) stride = 2;      // si va lento, menos partículas
+      if(lastNow && t > 1.3 && ++frames > 12 && (slow += (now - lastNow > 45 ? 1 : 0)) > 12) stride = 2;      // si va lento, menos partículas
       lastNow = now;
       beatSounds(t);
       draw(t);
