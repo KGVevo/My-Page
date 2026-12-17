@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=2026-12-11e">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-11l">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -227,6 +227,17 @@
     <p class="dreview" id="dtReview"></p>
     <div class="dact" id="dtAct"></div>
     <p class="err" id="dtErr" role="alert"></p>
+
+    <div class="coms">
+      <p class="lbl">Comentarios</p>
+      <div id="cmList"></div>
+      <p class="cmnote" id="cmNote"></p>
+      <div id="cmForm" hidden>
+        <textarea class="cm-in" id="cmText" rows="2" maxlength="1000" placeholder="Escribí un comentario…"></textarea>
+        <div class="cm-row"><span class="count" id="cmCount"></span><button class="chip" id="cmSend" type="button">Comentar</button></div>
+      </div>
+      <p class="err" id="cmErr" role="alert"></p>
+    </div>
   </section>
 
   <!-- Agregar una crítica -->
@@ -269,21 +280,42 @@
   </section>
 </main>
 
+<!-- Ventana de chat de un hilo (fuera de <main>, para que ocupe toda la pantalla) -->
+<div class="sheet" id="thread" role="dialog" aria-modal="true" aria-labelledby="thTitle" hidden>
+  <div class="panel">
+    <div class="th-head">
+      <button class="back" id="thClose" type="button">‹ Volver</button>
+      <div class="th-ti">
+        <p class="th-kicker">Hilo sobre un comentario</p>
+        <h3 id="thTitle"></h3>
+      </div>
+    </div>
+    <div class="cm th-quote" id="thQuote"></div>
+    <div class="th-msgs" id="thMsgs" aria-live="polite"></div>
+    <p class="err" id="thErr" role="alert"></p>
+    <div class="th-send">
+      <textarea id="thText" rows="1" maxlength="1000" placeholder="Escribí un mensaje…"></textarea>
+      <button class="chip" id="thSend" type="button">Enviar</button>
+    </div>
+  </div>
+</div>
+
 <!-- Versión de los archivos: cambiá el "?v=..." de todas las líneas cada vez que subas cambios, así el navegador baja lo nuevo sin forzar la recarga. -->
 <!-- Orden importante: configuración, perfil, ajustes, y al final la lógica principal -->
-<script src="js/config.js?v=2026-12-11e"></script>
+<script src="js/config.js?v=2026-12-11l"></script>
 <script src="js/supabase.js"></script>
-<script src="js/cloud.js?v=2026-12-11e"></script>
-<script src="js/transitions.js?v=2026-12-11e"></script>
-<script src="js/profile.js?v=2026-12-11e"></script>
-<script src="js/intro.js?v=2026-12-11e"></script>
-<script src="js/settings.js?v=2026-12-11e"></script>
-<script src="js/partner.js?v=2026-12-11e"></script>
-<script src="js/diary.js?v=2026-12-11e"></script>
-<script src="js/anniversary.js?v=2026-12-11e"></script>
-<script src="js/tastes.js?v=2026-12-11e"></script>
-<script src="js/backup.js?v=2026-12-11e"></script>
-<script src="js/stars.js?v=2026-12-11e"></script>
-<script src="js/app.js?v=2026-12-11e"></script>
+<script src="js/cloud.js?v=2026-12-11l"></script>
+<script src="js/transitions.js?v=2026-12-11l"></script>
+<script src="js/profile.js?v=2026-12-11l"></script>
+<script src="js/intro.js?v=2026-12-11l"></script>
+<script src="js/settings.js?v=2026-12-11l"></script>
+<script src="js/partner.js?v=2026-12-11l"></script>
+<script src="js/diary.js?v=2026-12-11l"></script>
+<script src="js/anniversary.js?v=2026-12-11l"></script>
+<script src="js/tastes.js?v=2026-12-11l"></script>
+<script src="js/backup.js?v=2026-12-11l"></script>
+<script src="js/stars.js?v=2026-12-11l"></script>
+<script src="js/app.js?v=2026-12-11l"></script>
+<script src="js/debug.js?v=2026-12-11l"></script>
 </body>
 </html>

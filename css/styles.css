@@ -21,11 +21,16 @@ body{
 }
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 main{
-  position:relative;z-index:1;width:100%;max-width:400px;
+  position:relative;z-index:1;width:100%;max-width:460px;
   padding:34px 28px 28px;border-radius:24px;
   background:var(--glass);border:1px solid var(--line);
   -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
   box-shadow:0 0 60px rgba(150,110,255,.18);
+}
+/* Celulares: menos margen alrededor y menos relleno adentro, así el contenido ocupa casi todo el ancho */
+@media (max-width:520px){
+  body{padding:10px}
+  main{padding:28px 18px 24px;border-radius:22px}
 }
 h1{font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:3rem;line-height:1.05;margin:22px 0 8px;letter-spacing:.01em}
 .sub{color:var(--muted);margin:0 0 24px}
@@ -243,6 +248,7 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 
   .avatar img{animation:fundir .5s ease backwards}
   .err:not(:empty),.msg:not(:empty),.note:not(:empty){animation:sube .35s ease backwards}
+  .sheet:not([hidden]) .panel{animation:sube .3s ease backwards}
 }
 
 /* ---------- Mis gustos ---------- */
@@ -272,6 +278,51 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 .dby strong{font-weight:600}
 .dreview{margin:0;padding-top:16px;border-top:1px solid var(--line);text-align:left;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.65}
 .lbl.first{margin-top:4px}
+.coms{margin-top:28px;padding-top:16px;border-top:1px solid var(--line);text-align:left}
+.coms .lbl{margin:0 0 10px}
+.cm{display:flex;align-items:flex-start;gap:10px;padding:10px 12px;margin:0 0 8px;background:var(--field);border:1px solid var(--line);border-radius:12px}
+.cmc{flex:1;min-width:0}
+.avatar.tiny{width:38px;height:38px;font-size:1.05rem;margin:0;flex:none;box-shadow:0 0 10px rgba(184,164,255,.3)}
+.cmh{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:.9rem}
+.cmd{color:var(--muted);font-size:.8rem}
+.cmb{margin:4px 0 0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}
+.cmx{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:8px}
+.cml,.cmr{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cmr{margin-left:auto}
+.cmnote{color:var(--muted);font-size:.88rem;margin:0 0 10px}
+.cmnote:empty{display:none}
+.cmhint{color:var(--muted);font-size:.82rem}
+
+/* Ventana de chat del hilo: ocupa toda la pantalla, como un chat de mensajería */
+.sheet{position:fixed;left:0;right:0;top:0;height:100%;z-index:50;display:flex;background:#0B0820}
+.sheet[hidden]{display:none}
+.sheet .panel{
+  --gut:max(16px,calc((100% - 860px) / 2));                     /* en pantallas anchas el contenido queda centrado y legible */
+  width:100%;height:100%;display:flex;flex-direction:column;box-sizing:border-box;
+  padding-left:env(safe-area-inset-left,0px);padding-right:env(safe-area-inset-right,0px);
+  background:linear-gradient(180deg,#171145 0%,#0B0820 100%);
+}
+.th-head{display:flex;align-items:center;gap:12px;flex:none;padding:calc(10px + env(safe-area-inset-top,0px)) var(--gut) 10px;background:rgba(36,26,86,.92);border-bottom:1px solid var(--line)}
+.th-ti{min-width:0}
+.th-kicker{margin:0;color:var(--muted);font-size:.78rem}
+.th-head h3{margin:1px 0 0;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.35rem;line-height:1.1;overflow-wrap:anywhere}
+.th-quote{margin:10px var(--gut) 0;flex:none;max-height:24%;overflow-y:auto}
+.th-msgs{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;padding:12px var(--gut)}
+.sheet .err{margin:0 var(--gut);flex:none}
+.th-send{display:flex;align-items:flex-end;gap:8px;flex:none;padding:10px var(--gut) calc(10px + env(safe-area-inset-bottom,0px));background:rgba(36,26,86,.92);border-top:1px solid var(--line)}
+.th-send textarea{flex:1;width:auto;min-width:0;min-height:44px;height:44px;max-height:120px;resize:none;padding:10px 12px;line-height:1.35;font-size:16px}   /* 16 px: así el iPhone no hace zoom al escribir */
+.chm{display:flex;align-items:flex-end;gap:8px;margin:0 0 8px}
+.chm.mine{flex-direction:row-reverse}
+.chb{max-width:min(78%,620px);padding:7px 12px 6px;border-radius:16px 16px 16px 4px;background:var(--field);border:1px solid var(--line)}
+.chm.mine .chb{border-radius:16px 16px 4px 16px;background:rgba(150,110,255,.28);border-color:rgba(184,164,255,.35)}
+.chn{display:block;font-size:.8rem;margin-bottom:1px}
+.chp{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
+.chw{display:block;text-align:right;font-size:.7rem;color:var(--muted);margin-top:2px}
+.cmempty{color:var(--muted);font-size:.9rem;margin:0 0 10px}
+textarea.cm-in{min-height:64px}
+.cm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
+.cm-row .count{margin:0}
+.gcard .cc{display:block;margin-top:2px;font-size:.8rem;color:var(--muted)}
 .cats{display:grid;grid-template-columns:repeat(6,1fr);gap:10px}
 .cats .cat{grid-column:span 2}
 .cats .cat:nth-child(4){grid-column:2 / span 2}

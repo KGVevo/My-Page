@@ -70,11 +70,19 @@
     const profiles = await fetchAll("profiles", ["user_id"]);
     const claims = await fetchAll("claims", ["claimed_date", "created_at", "id"]);
     const tastes = await fetchAll("tastes", ["created_at", "id"]);
+    let comments = []; const notes = [];
+    try{ comments = await fetchAll("taste_comments", ["created_at", "id"]); }
+    catch(e){ notes.push("No se pudieron leer los comentarios: " + errText(e)); }
+    let threads = [];
+    try{ threads = await fetchAll("taste_thread_msgs", ["created_at", "id"]); }
+    catch(e){ notes.push("No se pudieron leer los hilos: " + errText(e)); }
 
     // Datos tal cual están en Supabase
     files.push(text("datos/perfiles.json", JSON.stringify(profiles, null, 2)));
     files.push(text("datos/diario.json", JSON.stringify(claims, null, 2)));
     files.push(text("datos/criticas.json", JSON.stringify(tastes, null, 2)));
+    files.push(text("datos/comentarios.json", JSON.stringify(comments, null, 2)));
+    files.push(text("datos/hilos.json", JSON.stringify(threads, null, 2)));
 
     // Versiones para leer
     let diario = "NUESTRO DIARIO\n\n";
@@ -85,7 +93,13 @@
     const sorted = tastes.slice().sort((a, b) => (a.user_id < b.user_id ? -1 : a.user_id > b.user_id ? 1 : Date.parse(a.created_at) - Date.parse(b.created_at)));
     for(const t of sorted){
       crit += t.title + " (" + t.cat + ") · " + String(t.stars).replace(".", ",") + " de 5 · " + nameOf(t.user_id) + " · " + String(t.created_at).slice(0, 10) + "\n" +
-              (t.review || "") + "\n[portada: imagenes/portadas/" + t.id + ext(t.cover_path || "") + "]\n\n";
+              (t.review || "") + "\n[portada: imagenes/portadas/" + t.id + ext(t.cover_path || "") + "]\n";
+      for(const c of comments){
+        if(c.taste_id !== t.id) continue;
+        crit += "  ↳ " + nameOf(c.user_id) + " (" + String(c.created_at).slice(0, 10) + "): " + (c.body || "").replace(/\n/g, "\n     ") + "\n";
+        for(const m of threads) if(m.comment_id === c.id) crit += "      · " + nameOf(m.user_id) + " (" + String(m.created_at).slice(0, 10) + "): " + (m.body || "").replace(/\n/g, "\n        ") + "\n";
+      }
+      crit += "\n";
     }
     files.push(text("criticas.txt", crit));
 
@@ -106,12 +120,13 @@
     await Promise.all([worker(), worker(), worker(), worker()]);
 
     const now = new Date(), stamp = now.getFullYear() + "-" + String(now.getMonth() + 1).padStart(2, "0") + "-" + String(now.getDate()).padStart(2, "0");
-    const summary = claims.length + " entradas, " + tastes.length + " críticas, " + (jobs.length - errors.length) + " imágenes";
+    const summary = claims.length + " entradas, " + tastes.length + " críticas, " + comments.length + " comentarios, " + threads.length + " mensajes de hilos, " + (jobs.length - errors.length) + " imágenes";
     files.unshift(text("LEEME.txt",
       "Copia de seguridad de Nuestro lugar\nHecha el " + now.toLocaleString("es-AR") + "\n\nContiene: " + summary + ".\n\n" +
       "datos/  → las tablas tal cual están en Supabase (JSON).\n" +
-      "diario.txt y criticas.txt  → lo mismo, para leer.\n" +
+      "diario.txt y criticas.txt  → lo mismo, para leer (con los comentarios y los hilos).\n" +
       "imagenes/  → fotos de perfil y portadas.\n" +
+      (notes.length ? "\n" + notes.join("\n") + "\n" : "") +
       (errors.length ? "\nNo se pudieron bajar " + errors.length + " imágenes:\n" + errors.join("\n") + "\n" : "")));
 
     say("Armando el archivo…");
