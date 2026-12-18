@@ -10,7 +10,7 @@ const ADMIN = "d001feef-f14d-4e4e-87f6-7382ad4cf4ef";
 
 // Avisos en el teléfono (notificaciones): acá va la clave PÚBLICA que genera `npx web-push generate-vapid-keys`.
 // Es pública por diseño (la privada va solo en Supabase). Si queda vacía, el Correo funciona igual pero sin avisos en el teléfono.
-const VAPID_PUBLIC_KEY = "BPkkb5vfhDRHe50syOufqsoFRNsXRUu-D-xLkSpqOiD5-mefodldrix-w2P8j9krGIFRwac9KM7UgDPve0POSRI";
+const VAPID_PUBLIC_KEY = "BPNPtnbAcF4SxNs90pTr_5-mT08aX9pQCn7PCwaPBO-Pk1nK8o28sKc5HAzEfU-e0HgHxJmRtqEp6669XSileQ0";
 
 // Conexión con Supabase. La clave "anon" es pública por diseño (la seguridad la dan las reglas RLS de la base).
 // NUNCA pegues acá la clave "service_role".
