@@ -76,6 +76,9 @@
     let threads = [];
     try{ threads = await fetchAll("taste_thread_msgs", ["created_at", "id"]); }
     catch(e){ notes.push("No se pudieron leer los hilos: " + errText(e)); }
+    let reactions = [];
+    try{ reactions = await fetchAll("taste_thread_reactions", ["created_at", "id"]); }
+    catch(e){ notes.push("No se pudieron leer las reacciones: " + errText(e)); }
 
     // Datos tal cual están en Supabase
     files.push(text("datos/perfiles.json", JSON.stringify(profiles, null, 2)));
@@ -83,6 +86,7 @@
     files.push(text("datos/criticas.json", JSON.stringify(tastes, null, 2)));
     files.push(text("datos/comentarios.json", JSON.stringify(comments, null, 2)));
     files.push(text("datos/hilos.json", JSON.stringify(threads, null, 2)));
+    files.push(text("datos/reacciones.json", JSON.stringify(reactions, null, 2)));
 
     // Versiones para leer
     let diario = "NUESTRO DIARIO\n\n";
@@ -97,7 +101,8 @@
       for(const c of comments){
         if(c.taste_id !== t.id) continue;
         crit += "  ↳ " + nameOf(c.user_id) + " (" + String(c.created_at).slice(0, 10) + "): " + (c.body || "").replace(/\n/g, "\n     ") + "\n";
-        for(const m of threads) if(m.comment_id === c.id) crit += "      · " + nameOf(m.user_id) + " (" + String(m.created_at).slice(0, 10) + "): " + (m.body || "").replace(/\n/g, "\n        ") + "\n";
+        for(const m of threads) if(m.comment_id === c.id) crit += "      · " + nameOf(m.user_id) + " (" + String(m.created_at).slice(0, 10) + "): " + (m.body || "").replace(/\n/g, "\n        ") +
+          (function(){ const rs = reactions.filter(r => r.msg_id === m.id).map(r => r.emoji + " " + nameOf(r.user_id)); return rs.length ? "   [" + rs.join(", ") + "]" : ""; })() + "\n";
       }
       crit += "\n";
     }

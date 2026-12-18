@@ -4,9 +4,16 @@
 <meta charset="utf-8">
 <title>Nuestro lugar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0B0820">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Nuestro lugar">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;1,500&family=Figtree:wght@400;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="css/styles.css?v=2026-12-11l">
+<link rel="stylesheet" href="css/styles.css?v=2026-12-11p">
 </head>
 <body>
 <canvas id="stars" aria-hidden="true"></canvas>
@@ -191,6 +198,37 @@
     </div>
   </section>
 
+  <!-- Correo: avisos de comentarios, hilos, mensajes, reacciones y críticas nuevas -->
+  <section id="mail" hidden>
+    <div class="bar">
+      <button class="back" id="mBack" type="button" aria-label="Volver al menú">‹ Volver</button>
+      <h2>Correo</h2>
+    </div>
+    <p class="gsub">Acá llegan los avisos: comentarios, mensajes, reacciones y críticas nuevas.</p>
+    <div class="mtools">
+      <button class="chip" id="mAllRead" type="button" hidden>Marcar todo como leído</button>
+      <button class="chip soft" id="mPushBtn" type="button" hidden>🔔 Activar los avisos en este dispositivo</button>
+      <button class="chip soft" id="mTestBtn" type="button" hidden>Enviar aviso de prueba</button>
+    </div>
+    <p class="note" id="mPushMsg" role="status"></p>
+    <div class="mlist" id="mList"></div>
+    <p class="empty" id="mEmpty" hidden>No hay mensajes todavía.</p>
+    <p class="err" id="mErr" role="alert"></p>
+  </section>
+
+  <!-- Un mensaje del correo -->
+  <section id="mailmsg" hidden>
+    <div class="bar">
+      <button class="back" id="mvBack" type="button" aria-label="Volver al correo">‹ Volver</button>
+    </div>
+    <p class="mvkind" id="mvKind"></p>
+    <h3 class="mvtitle" id="mvTitle"></h3>
+    <p class="mvmeta" id="mvMeta"></p>
+    <p class="mvbody" id="mvBody"></p>
+    <div class="dact" id="mvAct"></div>
+    <p class="err" id="mvErr" role="alert"></p>
+  </section>
+
   <!-- Mis gustos: elegir apartado -->
   <section id="gustos" hidden>
     <div class="bar">
@@ -293,6 +331,14 @@
     <div class="cm th-quote" id="thQuote"></div>
     <div class="th-msgs" id="thMsgs" aria-live="polite"></div>
     <p class="err" id="thErr" role="alert"></p>
+    <div class="th-react" id="thReact" hidden>
+      <div class="tr-top"><span class="tr-what" id="thWhat"></span><button class="chip soft" id="thReactX" type="button" aria-label="Cerrar reacciones">✕</button></div>
+      <div class="tr-row" id="thQuick"></div>
+      <div class="tr-more" id="thMore" hidden>
+        <input id="thEmo" type="text" maxlength="24" placeholder="Escribí o pegá cualquier emoji" autocomplete="off">
+        <button class="chip" id="thEmoOk" type="button">Poner</button>
+      </div>
+    </div>
     <div class="th-send">
       <textarea id="thText" rows="1" maxlength="1000" placeholder="Escribí un mensaje…"></textarea>
       <button class="chip" id="thSend" type="button">Enviar</button>
@@ -302,20 +348,21 @@
 
 <!-- Versión de los archivos: cambiá el "?v=..." de todas las líneas cada vez que subas cambios, así el navegador baja lo nuevo sin forzar la recarga. -->
 <!-- Orden importante: configuración, perfil, ajustes, y al final la lógica principal -->
-<script src="js/config.js?v=2026-12-11l"></script>
+<script src="js/config.js?v=2026-12-11p"></script>
 <script src="js/supabase.js"></script>
-<script src="js/cloud.js?v=2026-12-11l"></script>
-<script src="js/transitions.js?v=2026-12-11l"></script>
-<script src="js/profile.js?v=2026-12-11l"></script>
-<script src="js/intro.js?v=2026-12-11l"></script>
-<script src="js/settings.js?v=2026-12-11l"></script>
-<script src="js/partner.js?v=2026-12-11l"></script>
-<script src="js/diary.js?v=2026-12-11l"></script>
-<script src="js/anniversary.js?v=2026-12-11l"></script>
-<script src="js/tastes.js?v=2026-12-11l"></script>
-<script src="js/backup.js?v=2026-12-11l"></script>
-<script src="js/stars.js?v=2026-12-11l"></script>
-<script src="js/app.js?v=2026-12-11l"></script>
-<script src="js/debug.js?v=2026-12-11l"></script>
+<script src="js/cloud.js?v=2026-12-11p"></script>
+<script src="js/transitions.js?v=2026-12-11p"></script>
+<script src="js/profile.js?v=2026-12-11p"></script>
+<script src="js/intro.js?v=2026-12-11p"></script>
+<script src="js/settings.js?v=2026-12-11p"></script>
+<script src="js/partner.js?v=2026-12-11p"></script>
+<script src="js/diary.js?v=2026-12-11p"></script>
+<script src="js/anniversary.js?v=2026-12-11p"></script>
+<script src="js/tastes.js?v=2026-12-11p"></script>
+<script src="js/backup.js?v=2026-12-11p"></script>
+<script src="js/mail.js?v=2026-12-11p"></script>
+<script src="js/stars.js?v=2026-12-11p"></script>
+<script src="js/app.js?v=2026-12-11p"></script>
+<script src="js/debug.js?v=2026-12-11p"></script>
 </body>
 </html>

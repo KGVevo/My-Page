@@ -8,6 +8,10 @@ const USERS = [
 // Cuenta administradora: es la única que ve "Copia de seguridad" en Ajustes (id de la cuenta en Supabase).
 const ADMIN = "d001feef-f14d-4e4e-87f6-7382ad4cf4ef";
 
+// Avisos en el teléfono (notificaciones): acá va la clave PÚBLICA que genera `npx web-push generate-vapid-keys`.
+// Es pública por diseño (la privada va solo en Supabase). Si queda vacía, el Correo funciona igual pero sin avisos en el teléfono.
+const VAPID_PUBLIC_KEY = "BPkkb5vfhDRHe50syOufqsoFRNsXRUu-D-xLkSpqOiD5-mefodldrix-w2P8j9krGIFRwac9KM7UgDPve0POSRI";
+
 // Conexión con Supabase. La clave "anon" es pública por diseño (la seguridad la dan las reglas RLS de la base).
 // NUNCA pegues acá la clave "service_role".
 const SUPABASE = {
@@ -20,6 +24,7 @@ const MENU = [
   { id: "dias",   icon: "✦", label: "Diario de nuestros días" },
   { id: "amor",   icon: "♥", label: "Perfil de mi amor" },
   { id: "gustos", icon: "☾", label: "Mis gustos" },
+  { id: "correo", icon: "✉", label: "Correo" },
   { id: "fotos",  icon: "❀", label: "Fotos" },
   { id: "aniv",   icon: "✧", label: "Aniversarios" },
   { id: "ajustes",icon: "⚙", label: "Ajustes" }

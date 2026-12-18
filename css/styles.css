@@ -313,11 +313,35 @@ input:focus,textarea:focus{box-shadow:0 0 0 4px rgba(184,164,255,.18)}
 .th-send textarea{flex:1;width:auto;min-width:0;min-height:44px;height:44px;max-height:120px;resize:none;padding:10px 12px;line-height:1.35;font-size:16px}   /* 16 px: así el iPhone no hace zoom al escribir */
 .chm{display:flex;align-items:flex-end;gap:8px;margin:0 0 8px}
 .chm.mine{flex-direction:row-reverse}
-.chb{max-width:min(78%,620px);padding:7px 12px 6px;border-radius:16px 16px 16px 4px;background:var(--field);border:1px solid var(--line)}
+.chb{cursor:pointer;padding:7px 12px 6px;border-radius:16px 16px 16px 4px;background:var(--field);border:1px solid var(--line)}
 .chm.mine .chb{border-radius:16px 16px 4px 16px;background:rgba(150,110,255,.28);border-color:rgba(184,164,255,.35)}
+.chc{display:flex;flex-direction:column;max-width:min(78%,620px);min-width:0}
+.chm.mine .chc{align-items:flex-end}
+.chb.sel{outline:2px solid var(--lilac);outline-offset:2px}
+.chr{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:4px;margin:-7px 8px 2px}
+.rp{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:999px;background:#241A56;border:1px solid var(--line);color:var(--ink);font-size:.9rem;line-height:1.5;cursor:pointer}
+.rp.mine{border-color:var(--lilac);background:rgba(150,110,255,.4)}
+.rp small{font-size:.7rem;color:var(--muted)}
+.th-react{flex:none;padding:8px var(--gut) 10px;background:rgba(36,26,86,.92);border-top:1px solid var(--line)}
+.th-react[hidden]{display:none}
+.tr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:4px}
+.tr-what{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:.82rem}
+.tr-row{display:flex;flex-wrap:wrap;gap:2px}
+.em{background:none;border:0;border-radius:12px;padding:4px 8px;font-size:1.55rem;line-height:1.2;color:var(--ink);cursor:pointer}
+.em:hover{background:rgba(255,255,255,.1)}
+.em.on{background:rgba(150,110,255,.35)}
+.em.more{font-size:1.3rem;color:var(--muted)}
+.tr-more{display:flex;gap:8px;margin-top:8px}
+.tr-more[hidden]{display:none}
+.tr-more input{flex:1;min-width:0;font-size:16px}
 .chn{display:block;font-size:.8rem;margin-bottom:1px}
 .chp{margin:0;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45}
 .chw{display:block;text-align:right;font-size:.7rem;color:var(--muted);margin-top:2px}
+.vs{margin-left:6px;letter-spacing:.5px}
+.vs.on{color:#9AD0FF}
+/* Punto rojo: algo sin ver */
+.rdot{display:inline-block;flex:none;width:10px;height:10px;margin-left:8px;border-radius:50%;background:#FF4D5E;vertical-align:middle;box-shadow:0 0 0 2px rgba(11,8,32,.9),0 0 10px rgba(255,77,94,.85)}
+.gcard .cv .rdot{position:absolute;top:8px;right:8px;margin:0}
 .cmempty{color:var(--muted);font-size:.9rem;margin:0 0 10px}
 textarea.cm-in{min-height:64px}
 .cm-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:8px}
@@ -392,3 +416,23 @@ textarea.cm-in{min-height:64px}
 @media (prefers-reduced-motion: reduce){
   html:not(.motion) *, html:not(.motion) *::before, html:not(.motion) *::after{animation:none!important}
 }
+
+/* Correo */
+.mtools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.mtools .chip[hidden]{display:none}
+.mlist{display:flex;flex-direction:column;gap:8px}
+.mrow{display:flex;align-items:center;gap:12px;width:100%;box-sizing:border-box;padding:10px 12px;text-align:left;font:inherit;color:var(--ink);background:var(--field);border:1px solid var(--line);border-radius:14px;cursor:pointer}
+.mrow:hover{background:rgba(255,255,255,.1)}
+.mrow.unread{border-color:rgba(184,164,255,.5);background:rgba(150,110,255,.14)}
+.mic{flex:none;width:38px;height:38px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:rgba(255,255,255,.08);font-size:1.15rem}
+.mtx{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mt1{font-size:.95rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mrow.unread .mt1{font-weight:600}
+.mt2{color:var(--muted);font-size:.85rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.msd{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.mwhen{color:var(--muted);font-size:.78rem}
+.msd .rdot{margin:0}
+.mvkind{margin:0 0 4px;color:var(--muted);font-size:.85rem}
+.mvtitle{margin:0 0 6px;font-family:'Cormorant Garamond',Georgia,serif;font-weight:500;font-size:1.6rem;line-height:1.15;overflow-wrap:anywhere}
+.mvmeta{margin:0 0 14px;color:var(--muted);font-size:.85rem}
+.mvbody{margin:0 0 16px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.55}

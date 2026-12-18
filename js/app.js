@@ -39,6 +39,10 @@ function openOption(o){
     openTastes(currentUser, renderHome);
     return;
   }
+  if(o.id === "correo"){
+    openMail(currentUser, renderHome);
+    return;
+  }
   if(o.id === "aniv"){
     openAnniversary(renderHome);
     return;
@@ -47,7 +51,7 @@ function openOption(o){
     openPartner(currentUser, renderHome);
     return;
   }
-  $("note").textContent = "«" + o.label + "» todavía no existe.";
+  $("note").textContent = "«" + o.label + "» todavía no existe. La armamos en el próximo paso.";
 }
 
 // --- Pantallas ---
@@ -66,6 +70,8 @@ function showHome(u, animate){
   buildMenu();
   renderHome();
   $("card").classList.add("in");
+  if(window.refreshUnread) refreshUnread(u);                      // puntito rojo si hay mensajes de un hilo sin ver
+  if(window.afterHome) afterHome(u);                              // correo: puntito rojo y, si venimos de un aviso del teléfono, abrir ese mensaje
   $("login").hidden = true;
   const rings = $("rings");
   if(animate){
@@ -83,7 +89,7 @@ function showLogin(){
   $("settings").hidden = true;
   $("partner").hidden = true;
   $("anni").hidden = true;
-  for(const id of ["gustos", "glist", "gdetail", "gform"]) $(id).hidden = true;
+  for(const id of ["gustos", "glist", "gdetail", "gform", "mail", "mailmsg"]) $(id).hidden = true;
   $("diary").hidden = true;
   $("dayview").hidden = true;
   $("editor").hidden = true;

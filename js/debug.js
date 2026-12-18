@@ -12,9 +12,9 @@
   try{ on = localStorage.getItem(KEY) === "1"; }catch(e){ on = q.has("debug") && q.get("debug") !== "0"; }
   if(!on) return;
 
-  const SECTIONS = ["home", "settings", "partner", "anni", "gustos", "glist", "gdetail", "gform", "diary", "dayview", "editor"];
+  const SECTIONS = ["home", "settings", "partner", "anni", "gustos", "glist", "gdetail", "gform", "diary", "dayview", "editor", "mail", "mailmsg"];
   const isAdmin = () => !!currentUser && currentUser.user === ADMIN;
-  let msgEl = null;
+  let msgEl = null, dotsOn = false;
   function say(t){ if(msgEl) msgEl.textContent = t; return t; }
 
   function version(){                                             // la versión de los archivos que el navegador cargó de verdad
@@ -34,6 +34,7 @@
                 "dbg.open(\"id\")     → abre una opción del menú (" + MENU.map(o => o.id).join(", ") + ")\n" +
                 "dbg.intro()        → repite la animación de entrada y vuelve al menú\n" +
                 "dbg.chat()         → abre la ventana de chat con mensajes de prueba (no usa la base de datos)\n" +
+                "dbg.dots()         → enciende/apaga puntos rojos de ejemplo (menú → Mis gustos → apartado → crítica → comentario)\n" +
                 "dbg.version()      → versión de los archivos cargados";
       console.log(t); return t;
     },
@@ -46,6 +47,14 @@
       const o = MENU.find(x => x.id === id);
       if(!o) return say("No existe «" + id + "». Opciones: " + MENU.map(x => x.id).join(", ") + ".");
       api.menu(); openOption(o); say("Abierto: " + o.label + ".");
+    },
+    dots(){
+      if(!need()) return;
+      if(typeof previewUnread !== "function") return say("No se cargó tastes.js.");
+      if(!dotsOn) api.menu();                                      // se empieza desde el menú principal, que es donde arranca el recorrido
+      dotsOn = previewUnread(!dotsOn);
+      say(dotsOn ? "Puntos de ejemplo: seguilos desde Mis gustos hasta el comentario." : "Puntos de ejemplo apagados.");
+      return dotsOn;
     },
     chat(){
       if(!need()) return;
@@ -90,7 +99,7 @@
     const info = document.createElement("p"); info.className = "dbgi";
     info.textContent = "Versión cargada: " + version() + (isAdmin() ? " · " + getProfile(currentUser).name : " · sin sesión de administrador");
     msgEl = document.createElement("p"); msgEl.className = "dbgm"; msgEl.setAttribute("role", "status");
-    box.append(h, info, item("🏠 Menú principal", api.menu), item("🎬 Repetir la animación de entrada", api.intro), item("💬 Ver el chat (de prueba)", api.chat));
+    box.append(h, info, item("🏠 Menú principal", api.menu), item("🎬 Repetir la animación de entrada", api.intro), item("💬 Ver el chat (de prueba)", api.chat), item((dotsOn ? "⚪ Apagar" : "🔴 Ver") + " los puntos rojos (de prueba)", api.dots));
     for(const o of MENU) box.append(item(o.icon + " " + o.label, () => api.open(o.id)));
     const off = document.createElement("button"); off.type = "button"; off.className = "chip soft"; off.textContent = "Apagar el modo de pruebas";
     off.addEventListener("click", () => { try{ localStorage.removeItem(KEY); }catch(e){} btn.remove(); box.remove(); css.remove(); delete window.dbg; });

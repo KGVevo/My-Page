@@ -4,7 +4,7 @@
 (function(){
   if(typeof MutationObserver === "undefined") return;
   const depth = { login: 0, home: 1, settings: 2, partner: 2, diary: 2, anni: 2, dayview: 3, editor: 4,
-                  gustos: 2, glist: 3, gdetail: 4, gform: 5 };
+                  gustos: 2, glist: 3, gdetail: 4, gform: 5, mail: 2, mailmsg: 3 };
   let last = 0;
 
   const obs = new MutationObserver(list => {
